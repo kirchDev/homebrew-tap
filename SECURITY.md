@@ -2,28 +2,27 @@
 
 ## Scope
 
-`scaffold` is a **template repository** — it contains configuration files, GitHub workflows, and meta documents that are copied into new repositories. It is not a runtime package and has no users in the traditional sense.
+This repository holds Homebrew formulae and the workflow that checks them. The supported version is the tip of `main`.
 
-The supported "version" is always the **tip of `main`**. There are no historical branches to back-port fixes to; downstream repositories should re-pull the relevant file(s) from `main` if a vulnerability is discovered in the shipped templates.
+Report a vulnerability in an installed tool to that tool's repository, for example [forgemap](https://github.com/kirchDev/forgemap/security/policy).
 
 ## Reporting a Vulnerability
 
 **Please do not file a public GitHub issue for security problems.**
 
-In the context of this template, a "vulnerability" typically means:
+Examples for this repository:
 
-- An insecure default in a shipped workflow (e.g. overly broad `permissions`).
-- A misconfigured Action that could leak secrets.
-- A dependency in `package.json` that introduces a known CVE.
+- A formula that downloads from the wrong place or carries a wrong checksum.
+- A workflow with overly broad permissions or a leaked credential.
 
 Use one of the following private channels:
 
-1. **GitHub Private Vulnerability Reporting** (preferred): open a private advisory at <https://github.com/TitusKirch/scaffold/security/advisories/new>.
+1. **GitHub Private Vulnerability Reporting** (preferred): open a private advisory at <https://github.com/kirchDev/homebrew-tap/security/advisories/new>.
 2. **Email**: [titus.kirch@kirch.dev](mailto:titus.kirch@kirch.dev). PGP available on request.
 
 Please include:
 
-- A description of the vulnerability and its impact on downstream repositories.
+- A description of the vulnerability and its impact.
 - Steps to reproduce.
 - Any suggested fix, if you have one.
 
@@ -33,12 +32,12 @@ Please include:
 | :--------------------------- | :------------------------------------------------ |
 | Acknowledgement of report    | within **3 business days**                        |
 | Initial assessment & triage  | within **7 business days**                        |
-| Patch released (if accepted) | depends on severity — critical issues prioritised |
+| Fix on `main` (if accepted)  | depends on severity — critical issues prioritised |
 | Public disclosure & advisory | coordinated with reporter after the patch ships   |
 
 ## Credit
 
-Reporters who follow this process responsibly are credited in the [CHANGELOG](CHANGELOG.md) and the corresponding GitHub Security Advisory, unless they prefer to remain anonymous.
+Reporters who follow this process responsibly are credited in the corresponding GitHub Security Advisory, unless they prefer to remain anonymous.
 
 ---
 

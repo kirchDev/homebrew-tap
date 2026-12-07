@@ -1,30 +1,37 @@
-# Contributing to scaffold
+# Contributing to homebrew-tap
 
 This project follows the [Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.md). By participating, you agree to uphold it.
 
 ## Reporting issues
 
 - **Questions, ideas, possible bugs**: the [Discord forum](https://discord.kirch.dev/).
-- **Confirmed bugs**: a [Bug report](https://github.com/TitusKirch/scaffold/issues/new?template=bug_report.yml), with a minimal reproduction.
-- **Features**: a [Feature request](https://github.com/TitusKirch/scaffold/issues/new?template=feature_request.yml).
-- **Security vulnerabilities**: **never** a public issue — follow [SECURITY.md](SECURITY.md).
+- **A formula does not install or update**: a [Bug report](https://github.com/kirchDev/homebrew-tap/issues/new?template=bug_report.yml).
+- **The installed tool misbehaves**: the tool's own repository, for example [forgemap](https://github.com/kirchDev/forgemap/issues).
+- **Security vulnerabilities**: **never** a public issue. Follow [SECURITY.md](SECURITY.md).
 
-## Development setup
+## Changing a formula
 
-Requires Node **24+** and pnpm **12**. After cloning, `pnpm install` wires the husky hooks. `pnpm check` is the gate CI runs — keep it green before you push; `pnpm check:fix` fixes lint and format.
+1. Branch off `main` and open the PR against `main`.
+2. Check the change with Homebrew. From your clone:
 
-## Branching & PRs
+   ```bash
+   brew tap kirchdev/tap "$PWD"
+   brew trust kirchdev/tap
+   brew style kirchdev/tap
+   brew audit --strict --online --tap kirchdev/tap
+   brew install kirchdev/tap/forgemap
+   brew test kirchdev/tap/forgemap
+   ```
 
-1. Branch off `dev` and open the PR against `dev`. Never push to `main`.
-2. Conventional Commits, enforced by commitlint. Mark a breaking change with `!` or a `BREAKING CHANGE:` footer.
-3. One concern per PR.
-4. Changing a default? Update the README, this file or the comment beside it.
+   `brew tap` clones the committed state, so commit first.
 
-Husky lints and formats staged files on commit; if a hook fails, fix it and commit again — **no `--no-verify`** unless explicitly asked.
+3. Use Conventional Commits and keep one concern per PR.
+
+Versions and checksums come from the release workflow of the packaged project. Please do not open PRs for version updates.
 
 ## AI agents
 
-Agent guidance lives in [`AGENTS.md`](AGENTS.md). Claude Code (v2.1.277+) loads it only while no `CLAUDE.md` or `CLAUDE.local.md` sits in or above the working directory — don't add a `CLAUDE.md`.
+Agent guidance lives in [`AGENTS.md`](AGENTS.md).
 
 ## License
 

@@ -8,8 +8,7 @@
 # Verify after editing:
 #   codex execpolicy check --pretty --rules .codex/rules/default.rules -- <command>
 #
-# Verify the two files still ban the same set:
-#   pnpm check:policy
+# The two files ban the same set. Change them together.
 #
 # Two differences from .claude/settings.json are deliberate, because the rule
 # languages differ rather than the intent:
@@ -23,8 +22,8 @@
 #   Neither language normalises flag order or case, so a command is banned only
 #   in the spellings written down. "rm -rf /" and "rm -fr /" are both here;
 #   "rm -r -f /" and "redis-cli FlushAll" are not, and enumerating permutations
-#   never ends. Both files list the same spellings — that parity is what
-#   pnpm check:policy proves; it is not a claim that the set is complete.
+#   never ends. Both files list the same spellings; that is not a claim that the
+#   set is complete.
 
 # ─────────────────────────── git: work and history ───────────────────────────
 
@@ -120,7 +119,7 @@ prefix_rule(
     pattern = ["gh", ["repo", "release", "secret"], "delete"],
     decision = "forbidden",
     justification = "Deletes remote resources; a repo takes issues and PRs with it",
-    match = ["gh repo delete TitusKirch/scaffold", "gh release delete v1.0.0"],
+    match = ["gh repo delete kirchDev/homebrew-tap", "gh release delete v1.0.0"],
     not_match = ["gh repo view", "gh release list"],
 )
 

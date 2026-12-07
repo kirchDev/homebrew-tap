@@ -1,6 +1,6 @@
 {
   "recommendations": [
-    "oxc.oxc-vscode",
+    "shopify.ruby-lsp",
     "editorconfig.editorconfig",
     "github.vscode-github-actions"
   ]

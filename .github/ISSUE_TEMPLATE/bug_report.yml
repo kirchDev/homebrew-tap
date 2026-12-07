@@ -48,23 +48,18 @@ body:
       required: true
 
   - type: input
-    id: area
+    id: formula
     attributes:
-      label: Affected area / component
-      description: The file, module, command or feature involved — if you know it.
-      placeholder: e.g. the CLI, the auth module, .github/workflows/ci.yml
+      label: Formula
+      placeholder: e.g. forgemap
     validations:
-      required: false
+      required: true
 
   - type: textarea
     id: environment
     attributes:
       label: Version & environment
-      description: The versions and platform this happens on.
-      placeholder: |
-        - Version / commit:
-        - Runtime (node / php / go / …):
-        - OS:
+      description: The output of `brew config` and `brew info kirchdev/tap/<formula>`.
     validations:
       required: true
 
