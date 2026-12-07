@@ -1,26 +1,70 @@
 # yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
 
-# The checks come from this repo's own `check` script in package.json — adding
-# one there is enough, no workflow change needed.
+# Audits every formula and installs it on each supported platform.
 name: CI
 
 on:
+  # The formula updates are pushed straight to `main`.
+  push:
+    branches: [main]
   pull_request:
-    branches:
-      - main
-      - dev
+    branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
-
-# NO `paths-ignore`, AND THAT IS THE POINT OF THE GATE. A change touching only
-# prose cannot break a lint — but a workflow that does not TRIGGER reports no
-# check at all, and a required check that never reports does not pass the merge,
-# it blocks it forever. `CI / Gate` is meant to be a required check, so this
-# workflow has to run on every pull request, including a README-only one.
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
 jobs:
-  check:
-    name: CI
-    uses: kirchDev/workflows/.github/workflows/_ci-check.yml@1d7a1746b99aa4e6c717d044f37ea98d3a8f6bfc # v0.18.0
+  formulae:
+    name: Formulae (${{ matrix.os }})
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, ubuntu-24.04, ubuntu-24.04-arm]
+    env:
+      HOMEBREW_NO_ANALYTICS: '1'
+      HOMEBREW_NO_ASK: '1'
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      # Checks this commit out as the tap `kirchdev/tap`.
+      - uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
+        id: homebrew
+        with:
+          stable: true
+      - name: Audit
+        env:
+          TAP: ${{ steps.homebrew.outputs.tap-name }}
+        run: |
+          set -euo pipefail
+          brew style "$TAP"
+          brew audit --strict --online --tap "$TAP"
+      - name: Install and test
+        working-directory: ${{ steps.homebrew.outputs.repository-path }}
+        env:
+          TAP: ${{ steps.homebrew.outputs.tap-name }}
+        run: |
+          set -euo pipefail
+          for file in Formula/*.rb; do
+            formula="$TAP/$(basename "$file" .rb)"
+            brew install --formula "$formula"
+            brew test "$formula"
+            brew linkage --test "$formula"
+          done
+
+  # The one check a branch rule has to name, whatever the matrix holds.
+  gate:
+    name: CI / Gate
+    needs: [formulae]
+    if: ${{ !cancelled() && needs.formulae.result != 'skipped' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          RESULT: ${{ needs.formulae.result }}
+        run: test "$RESULT" = success
