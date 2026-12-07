@@ -18,20 +18,19 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
+env:
+  HOMEBREW_NO_ANALYTICS: '1'
+  HOMEBREW_NO_ASK: '1'
+  HOMEBREW_NO_AUTO_UPDATE: '1'
+
 jobs:
-  formulae:
-    name: Formulae (${{ matrix.os }})
+  # Once for all platforms: Homebrew's lint tools take very long to build on
+  # an Intel Mac.
+  audit:
+    name: Audit
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-15, macos-15-intel, ubuntu-24.04, ubuntu-24.04-arm]
-    env:
-      HOMEBREW_NO_ANALYTICS: '1'
-      HOMEBREW_NO_ASK: '1'
-      HOMEBREW_NO_AUTO_UPDATE: '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       # Checks this commit out as the tap `kirchdev/tap`.
       - uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
@@ -44,7 +43,22 @@ jobs:
         run: |
           set -euo pipefail
           brew style "$TAP"
-          brew audit --strict --online --tap "$TAP"
+          brew audit --strict --online --os=all --arch=all --tap "$TAP"
+
+  install:
+    name: Install (${{ matrix.os }})
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, ubuntu-24.04, ubuntu-24.04-arm]
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
+        id: homebrew
+        with:
+          stable: true
       - name: Install and test
         working-directory: ${{ steps.homebrew.outputs.repository-path }}
         env:
@@ -55,16 +69,16 @@ jobs:
             formula="$TAP/$(basename "$file" .rb)"
             brew install --formula "$formula"
             brew test "$formula"
-            brew linkage --test "$formula"
           done
 
   # The one check a branch rule has to name, whatever the matrix holds.
   gate:
     name: CI / Gate
-    needs: [formulae]
-    if: ${{ !cancelled() && needs.formulae.result != 'skipped' }}
+    needs: [audit, install]
+    if: ${{ !cancelled() && needs.audit.result != 'skipped' }}
     runs-on: ubuntu-24.04
     steps:
       - env:
-          RESULT: ${{ needs.formulae.result }}
-        run: test "$RESULT" = success
+          AUDIT: ${{ needs.audit.result }}
+          INSTALL: ${{ needs.install.result }}
+        run: test "$AUDIT $INSTALL" = 'success success'

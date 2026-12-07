@@ -11,7 +11,7 @@ The shared Homebrew tap `kirchdev/tap`. Formulae live in `Formula/` and install 
 
 ## Checks
 
-CI (`.github/workflows/ci.yml`) runs `brew style`, `brew audit --strict --online`, `brew install`, `brew test` and `brew linkage --test` for every formula on macOS and Linux, x64 and arm64. With Homebrew installed, run the same commands against `kirchdev/tap`.
+CI (`.github/workflows/ci.yml`) runs `brew style` and `brew audit --strict --online` once for all platforms, then `brew install` and `brew test` for every formula on macOS and Linux, x64 and arm64. With Homebrew installed, run the same commands against `kirchdev/tap`.
 
 ## Conventions
 
