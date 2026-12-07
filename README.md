@@ -10,6 +10,7 @@
 
 ```bash
 brew install kirchdev/tap/forgemap
+brew install kirchdev/tap/gitignore-sync
 ```
 
 The full name taps this repository and trusts only that formula.
@@ -19,6 +20,7 @@ The full name taps this repository and trusts only that formula.
 | Formula                         | What it installs                                                                                              |
 | :------------------------------ | :------------------------------------------------------------------------------------------------------------ |
 | [`forgemap`](Formula/forgemap.rb) | [forgemap](https://github.com/kirchDev/forgemap), a CLI for local repositories grouped by forge and namespace |
+| [`gitignore-sync`](Formula/gitignore-sync.rb) | [gitignore-sync](https://github.com/kirchDev/gitignore-sync), a CLI that keeps the managed part of a `.gitignore` up to date; also installed as `gis` |
 
 Each formula installs the release binary of its project on macOS and Linux, x64 and arm64. Homebrew checks the download against the SHA-256 in the formula.
 
@@ -28,9 +30,11 @@ Each formula installs the release binary of its project on macOS and Linux, x64 
 brew update && brew upgrade kirchdev/tap/forgemap
 ```
 
+The same works for every formula here. `forgemap self-update` and `gitignore-sync self-update` run it for you.
+
 ## ⚙️ How a formula is updated
 
-This repository has no releases of its own. Once a forgemap release is public, its [release workflow](https://github.com/kirchDev/forgemap/blob/main/.github/workflows/release.yml) verifies the signed archives and commits the new version and checksums to `main` as the release bot. [CI](.github/workflows/ci.yml) then audits the formula and installs it on all four platforms.
+This repository has no releases of its own. Once a release of [forgemap](https://github.com/kirchDev/forgemap/blob/main/.github/workflows/release.yml) or [gitignore-sync](https://github.com/kirchDev/gitignore-sync/blob/main/.github/workflows/release.yml) is public, its release workflow verifies the signed archives and commits the new version and checksums to `main` as the release bot. [CI](.github/workflows/ci.yml) then audits the formulae and installs them on all four platforms.
 
 ## 🤝 Contributing
 
