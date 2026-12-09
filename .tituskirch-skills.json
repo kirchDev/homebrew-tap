@@ -13,30 +13,23 @@
     }
   ],
   "commit": {
-    "language": "en",
-    "scopes": "auto"
+    "language": "en"
   },
   "pr": {
-    "base": "main",
-    "title": {
-      "convention": "conventional"
-    }
+    "base": "main"
   },
   "release": false,
   "mergeDeps": {
     "merge": "grouped"
   },
-  "pruneBranches": {
-    "age": 90,
-    "protect": []
-  },
   "issue": {
     "tracker": "github",
-    "title": {
-      "convention": "plain"
-    },
     "labels": {
-      "exclude": ["stack:*", "autorelease:*", "dependencies"]
+      "exclude": [
+        "stack:*",
+        "autorelease:*",
+        "dependencies"
+      ]
     },
     "github": {
       "template": null
@@ -45,37 +38,21 @@
   "docs": false,
   "work": {
     "tracker": "github",
-    "cap": 10,
-    "branch": "worktree",
-    "parallel": false,
+    "parallel": true,
     "labels": {
-      "ready": "ai: ready",
-      "working": "ai: working",
-      "reviewRequested": "ai: review requested",
-      "reviewing": "ai: reviewing",
-      "changesRequested": "ai: changes requested",
-      "needsHuman": "ai: needs human",
-      "done": "ai: done",
-      "blocked": "ai: blocked",
-      "repo": false,
-      "needsTriage": "needs triage"
-    },
-    "review": {
-      "maxRounds": 3
+      "repo": false
     },
     "priorityLabels": [
       "priority: urgent",
       "priority: high",
       "priority: medium",
       "priority: low"
-    ]
-  },
-  "profiles": {
-    "parallel": {
-      "work": {
-        "parallel": true,
-        "concurrency": 4
-      }
+    ],
+    "refine": {
+      "append": true
     }
+  },
+  "maintainRepo": {
+    "schedule": true
   }
 }
