@@ -6,23 +6,23 @@ class Forgemap < Formula
   # The forgemap release rewrites each url and the sha256 on the line below it.
   on_macos do
     on_arm do
-      url "https://github.com/kirchDev/forgemap/releases/download/v0.23.1/forgemap-aarch64-apple-darwin.tar.gz"
-      sha256 "5f13c8f9244c8af5124f308ef7b0f02da0050a3a3ddf2714ce00df099f414738"
+      url "https://github.com/kirchDev/forgemap/releases/download/v0.23.2/forgemap-aarch64-apple-darwin.tar.gz"
+      sha256 "711be3b649380f1595319e65622ee40aaf93bb2dadf324374682359b36fc0b72"
     end
     on_intel do
-      url "https://github.com/kirchDev/forgemap/releases/download/v0.23.1/forgemap-x86_64-apple-darwin.tar.gz"
-      sha256 "63b79061b6dcf72c119d5ef86aa24ca44ef195b77bbb8a0f671027113cca92df"
+      url "https://github.com/kirchDev/forgemap/releases/download/v0.23.2/forgemap-x86_64-apple-darwin.tar.gz"
+      sha256 "556a7fd67df75f5a555fc976600bfdd596d932f53a0871139392f7efb5b01fea"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/kirchDev/forgemap/releases/download/v0.23.1/forgemap-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "2124940ec4be190ea1ccae725573ea1287198f61f84f65db3fa295719676b880"
+      url "https://github.com/kirchDev/forgemap/releases/download/v0.23.2/forgemap-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "018298c0e1429f596770d75866099b027e8a296ba5fa30ba77e4d141f4a5572f"
     end
     on_intel do
-      url "https://github.com/kirchDev/forgemap/releases/download/v0.23.1/forgemap-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "9244558a922bca028f1ac315f3cf7db088a310eecd6aa135b44e0cf4632bcb03"
+      url "https://github.com/kirchDev/forgemap/releases/download/v0.23.2/forgemap-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "8552119e4d09c565d4df445d3870b486a7918c9179439bf9d107ab6e46601ec3"
     end
   end
 
