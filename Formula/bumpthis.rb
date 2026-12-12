@@ -7,23 +7,23 @@ class Bumpthis < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/kirchDev/bumpthis/releases/download/bumpthis-v0.6.4/bumpthis-aarch64-apple-darwin.tar.gz", tag: "v0.6.4"
-      sha256 "6a651af2e657466519ceeb748d9e3a94cf0585e44743bcab6dc57e4ee7f87352"
+      url "https://github.com/kirchDev/bumpthis/releases/download/bumpthis-v0.6.5/bumpthis-aarch64-apple-darwin.tar.gz", tag: "v0.6.5"
+      sha256 "623dc6d303592db3bcbb76afc534de138ffa90393e135c932cb5df6f89ca04c0"
     end
     on_intel do
-      url "https://github.com/kirchDev/bumpthis/releases/download/bumpthis-v0.6.4/bumpthis-x86_64-apple-darwin.tar.gz", tag: "v0.6.4"
-      sha256 "65b3b421520ac11d47d59b8a2d86a9b13e7d9696006a68d739200dce39d6e0eb"
+      url "https://github.com/kirchDev/bumpthis/releases/download/bumpthis-v0.6.5/bumpthis-x86_64-apple-darwin.tar.gz", tag: "v0.6.5"
+      sha256 "8028c4dffa00e38f734a7a015525f0f283951e1fc29e8aaaab0eff1ba14d696b"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/kirchDev/bumpthis/releases/download/bumpthis-v0.6.4/bumpthis-aarch64-unknown-linux-musl.tar.gz", tag: "v0.6.4"
-      sha256 "aa8868dae84c3e0f7de3fb6502b6254498939667dd447cb14060c51f189a1f5d"
+      url "https://github.com/kirchDev/bumpthis/releases/download/bumpthis-v0.6.5/bumpthis-aarch64-unknown-linux-musl.tar.gz", tag: "v0.6.5"
+      sha256 "d7dcc5a62b5f3b00ce888090e4d2da6dbf016d4c5907c5715ca2d80899ede1f6"
     end
     on_intel do
-      url "https://github.com/kirchDev/bumpthis/releases/download/bumpthis-v0.6.4/bumpthis-x86_64-unknown-linux-musl.tar.gz", tag: "v0.6.4"
-      sha256 "d18cd03adf8da0916f7f356ae1961d5729d8e49b1b989822c8d8315518a8a522"
+      url "https://github.com/kirchDev/bumpthis/releases/download/bumpthis-v0.6.5/bumpthis-x86_64-unknown-linux-musl.tar.gz", tag: "v0.6.5"
+      sha256 "094c9f245da3d99a4f275f1ca36ea663661176c9498cb1f46cb02c70d8793f8b"
     end
   end
 
