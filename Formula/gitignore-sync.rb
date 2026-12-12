@@ -6,23 +6,23 @@ class GitignoreSync < Formula
   # The gitignore-sync release rewrites each url and the sha256 on the line below it.
   on_macos do
     on_arm do
-      url "https://github.com/kirchDev/gitignore-sync/releases/download/v0.11.1/gitignore-sync-aarch64-apple-darwin.tar.gz"
-      sha256 "e88988521cd9bee03b7f7cd34af6937fa13c2664f4c2b72e31e09113af822ce8"
+      url "https://github.com/kirchDev/gitignore-sync/releases/download/v0.11.2/gitignore-sync-aarch64-apple-darwin.tar.gz"
+      sha256 "79ff18d122236b8788d5b12f1ab82945298140782ca94c28507591522a7c5dca"
     end
     on_intel do
-      url "https://github.com/kirchDev/gitignore-sync/releases/download/v0.11.1/gitignore-sync-x86_64-apple-darwin.tar.gz"
-      sha256 "1d7807e17ef13c3b7e71715000a2c7d8913c01503ec80091f808c92e06a8606e"
+      url "https://github.com/kirchDev/gitignore-sync/releases/download/v0.11.2/gitignore-sync-x86_64-apple-darwin.tar.gz"
+      sha256 "d5d53616e00e74dbceeab169e509495c8fbd8184dd6a75ddcfd0dbcc40b62537"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/kirchDev/gitignore-sync/releases/download/v0.11.1/gitignore-sync-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "1de5dd72be6b33717eb79e4fa04f46e8fac2b552d86792c5e00f84f5bd80a4ea"
+      url "https://github.com/kirchDev/gitignore-sync/releases/download/v0.11.2/gitignore-sync-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "a5a0a060eae1418c557a0bd5135fa0b013074bddfad03368c041a38f335fe617"
     end
     on_intel do
-      url "https://github.com/kirchDev/gitignore-sync/releases/download/v0.11.1/gitignore-sync-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "917f6c27dfbc52af291412e73096e663ddecdb8f4dfb2084d27446e0e600f545"
+      url "https://github.com/kirchDev/gitignore-sync/releases/download/v0.11.2/gitignore-sync-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "303ffeb997356a1355ecc1869bb54c14ad97fd76a8247d0d609f9db2766f3acc"
     end
   end
 
